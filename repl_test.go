@@ -24,6 +24,10 @@ func TestCleanInput(t *testing.T){
                         input:    "hello world / s",
                         expected: []string{"hello", "world", "/", "s"},
                 },   
+                {
+                        input:    "HellO WOrlD",
+                        expected: []string{"hello", "world"},
+                },
 	}
 
 	for _, c := range cases {
