@@ -24,16 +24,24 @@ func replMain(){
         	fmt.Print("Pokedex > ")
         	scanner.Scan()
         	input := cleanInput(scanner.Text())
-        	userCommand := input[0]
+        	
+		//app fails on empty string	
+		if len(input) == 0 {
+			continue
+		}
+		userCommand := input[0]
 
 		// check the command
-		if _, ok := commands[userCommand] ; ok{
-			err := commands[userCommand].callback()
-			if err != nil {fmt.Println("err")}
-		}else{
+		command, ok := commands[userCommand]
+		if !ok{
 			fmt.Println("Unknown command")
+			continue
 		}
-	
+
+		 err := command.callback()
+                 if err != nil {
+			fmt.Println("err")
+		}		
   	}
 
 }
