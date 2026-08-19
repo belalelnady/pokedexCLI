@@ -11,14 +11,17 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
+}
+
+type config struct{
+        commands map[string]cliCommand
 }
 
 
-func replMain(){
+func replMain(conf *config){
 
 	scanner := bufio.NewScanner(os.Stdin)
-	commands := getCommands()
 	
  	for{
         	fmt.Print("Pokedex > ")
@@ -32,13 +35,13 @@ func replMain(){
 		userCommand := input[0]
 
 		// check the command
-		command, ok := commands[userCommand]
+		command, ok := conf.commands[userCommand]
 		if !ok{
 			fmt.Println("Unknown command")
 			continue
 		}
 
-		 err := command.callback()
+		 err := command.callback(conf)
                  if err != nil {
 			fmt.Println("err")
 		}		

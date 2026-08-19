@@ -2,5 +2,10 @@ package main
 
 
 func main(){
-   replMain()
+
+   conf := &config{
+	   commands : getCommands(),
+	}
+
+   replMain(conf)
 }
