@@ -16,6 +16,8 @@ type cliCommand struct {
 
 type config struct{
         commands map[string]cliCommand
+		Next string
+		Previous string
 }
 
 
@@ -63,6 +65,16 @@ func getCommands() map[string]cliCommand {
                         description: "Displays a help message",
                         callback:    commandHelp,
                 },
+                "map": {
+					name:        "map",
+					description: "Displays the names of 20 location areas in the Pokemon world",
+					callback:    commandMap,
+				},
+				"mapb": {
+					name:        "mapb",
+					description: "Displays the names of previous 20 location areas in the Pokemon world",
+					callback:    commandMapb,
+				},
        	    }
 
 }
