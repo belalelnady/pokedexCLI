@@ -9,7 +9,7 @@ func commandMap(conf *config) error {
 	url := conf.Next
 	if url == "" {
 		fmt.Println("you're on the first page")
-		url ="https://pokeapi.co/api/v2/location-area/?limit=20"
+		url ="https://pokeapi.co/api/v2/location-area/?offset=0&limit=20"
 	}
 
 	res , err := pokeapi.GetLocationAreas(url, conf.cache)

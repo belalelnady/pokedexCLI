@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"encoding/json"
 	"github.com/belalelnady/pokedex/internal/pokecache"
-	
+	"fmt"
 )
 
 func GetLocationAreas(url string, c *pokecache.Cache) (LocationArea, error){
@@ -27,9 +27,11 @@ func GetLocationAreas(url string, c *pokecache.Cache) (LocationArea, error){
 func getData(url string, c *pokecache.Cache) ([]byte, error){
 	
 	if data, ok := c.Get(url) ; ok {
+		fmt.Println("CACHE HIT:", url)
 		return data, nil
 	}
 
+	fmt.Println("CACHE MISS:", url)
 	res, err := http.Get(url)
 	if err != nil {
 	return nil, err

@@ -11,7 +11,7 @@ func main(){
 	   commands : getCommands(),
 	   Next : "" ,
 	   Previous : "", 
-	   cache : pokecache.NewCache(5 * time.Second),
+	   cache : pokecache.NewCache(20 * time.Second),
 	}
 
 
