@@ -1,5 +1,9 @@
 package main
 
+import (
+	"github.com/belalelnady/pokedex/internal/pokecache"
+	"time"
+)
 
 func main(){
 
@@ -7,7 +11,10 @@ func main(){
 	   commands : getCommands(),
 	   Next : "" ,
 	   Previous : "", 
+	   cache : pokecache.NewCache(5 * time.Second),
 	}
+
+
 
 
    replMain(conf)

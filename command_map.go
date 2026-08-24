@@ -1,7 +1,7 @@
 package main
 
 import (
-	pokeapi "github.com/belalelnady/pokedex/internal"
+	pokeapi "github.com/belalelnady/pokedex/internal/pokeapi"
 	"fmt"
 )
 
@@ -12,14 +12,16 @@ func commandMap(conf *config) error {
 		url ="https://pokeapi.co/api/v2/location-area/?limit=20"
 	}
 
-	res , err := pokeapi.GetLocationAreas(url)
+	res , err := pokeapi.GetLocationAreas(url, conf.cache)
 	if err != nil{
 		return err
 	}
+
+
 	
 	conf.Next = res.Next
 	if res.Previous != nil{
-		// 
+		
 		conf.Previous = *res.Previous
 	}else{ 
 		conf.Previous = ""
@@ -41,7 +43,7 @@ func commandMapb(conf *config) error {
 		return nil
 	}
 
-	res , err := pokeapi.GetLocationAreas(url)
+	res , err := pokeapi.GetLocationAreas(url, conf.cache)
 	if err != nil{
 		return err
 	}

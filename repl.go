@@ -1,6 +1,7 @@
 package main
 
 import (
+"github.com/belalelnady/pokedex/internal/pokecache"
 "strings"
 "fmt"
 "bufio"
@@ -18,6 +19,7 @@ type config struct{
         commands map[string]cliCommand
 		Next string
 		Previous string
+		cache *pokecache.Cache 
 }
 
 
