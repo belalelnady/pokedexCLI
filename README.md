@@ -6,17 +6,6 @@ A Guided Project from [boot.dev](https://www.boot.dev): a REPL Pokedex that talk
 go run .
 ```
 
-```
-Pokedex > help
-Pokedex > map
-Pokedex > mapb
-Pokedex > explore canalave-city-area
-Pokedex > catch pikachu
-Pokedex > inspect pikachu
-Pokedex > pokedex
-Pokedex > exit
-```
-
 ---
 
 ## What this project taught me
