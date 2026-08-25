@@ -5,33 +5,53 @@ import (
 	"net/http"
 	"encoding/json"
 	"github.com/belalelnady/pokedex/internal/pokecache"
+	"errors"
 	"fmt"
 )
 
-func GetLocationAreas(url string, c *pokecache.Cache) (LocationArea, error){
+func GetLocationAreas(url string, c *pokecache.Cache) (LocationAreas, error){
 
 	data , err := getData(url , c)
 	if err != nil {
-		return LocationArea{}, err
+		return LocationAreas{}, err
 	}
 
-	var areas LocationArea
+	var areas LocationAreas
 
 	if err := json.Unmarshal(data, &areas); err != nil {
-		return LocationArea{}, err
+		return LocationAreas{}, err
 	}
 	return areas, nil
 }
 
 
+func GetLocation(url string, locationName string, c *pokecache.Cache) (Location, error){
+
+	if locationName == "" {
+		return Location{}, errors.New("location name is required")
+	}
+
+	url = fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%s", locationName)
+
+	data , err := getData(url , c)
+	if err != nil {
+		return Location{}, err
+	}
+
+	var location Location
+
+	if err := json.Unmarshal(data, &location); err != nil {
+		return Location{}, err
+	}
+	return location, nil
+}
+
 func getData(url string, c *pokecache.Cache) ([]byte, error){
 	
 	if data, ok := c.Get(url) ; ok {
-		fmt.Println("CACHE HIT:", url)
 		return data, nil
 	}
 
-	fmt.Println("CACHE MISS:", url)
 	res, err := http.Get(url)
 	if err != nil {
 	return nil, err

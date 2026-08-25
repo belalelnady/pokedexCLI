@@ -11,7 +11,7 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, string) error
 }
 
 type config struct {
@@ -34,7 +34,15 @@ func replMain(conf *config) {
 		if len(input) == 0 {
 			continue
 		}
+
 		userCommand := input[0]
+
+		var userArgs string
+		if len(input) > 1 {
+			userArgs = input[1]
+		} else {
+			userArgs = ""
+		}
 
 		// check the command
 		command, ok := conf.commands[userCommand]
@@ -43,9 +51,9 @@ func replMain(conf *config) {
 			continue
 		}
 
-		err := command.callback(conf)
+		err := command.callback(conf, userArgs)
 		if err != nil {
-			fmt.Println("err")
+			fmt.Println(err)
 		}
 	}
 
@@ -73,6 +81,11 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Displays the names of previous 20 location areas in the Pokemon world",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore",
+			description: "Explores a location",
+			callback:    commandExplore,
 		},
 	}
 

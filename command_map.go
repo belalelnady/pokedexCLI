@@ -5,7 +5,7 @@ import (
 	pokeapi "github.com/belalelnady/pokedex/internal/pokeapi"
 )
 
-func commandMap(conf *config) error {
+func commandMap(conf *config, args string) error {
 	url := conf.Next
 	if url == "" {
 		fmt.Println("you're on the first page")
@@ -32,7 +32,7 @@ func commandMap(conf *config) error {
 	return nil
 }
 
-func commandMapb(conf *config) error {
+func commandMapb(conf *config, args string) error {
 	url := conf.Previous
 	if url == "" {
 		fmt.Println("you're on the first page")
