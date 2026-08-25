@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"github.com/belalelnady/pokedex/internal/pokecache"
+	"github.com/belalelnady/pokedex/internal/pokeapi"
 	"os"
 	"strings"
 )
@@ -16,6 +17,7 @@ type cliCommand struct {
 
 type config struct {
 	commands map[string]cliCommand
+	Pokedex map[string]pokeapi.Pokemon
 	Next     string
 	Previous string
 	cache    *pokecache.Cache
@@ -86,6 +88,11 @@ func getCommands() map[string]cliCommand {
 			name:        "explore",
 			description: "Explores a location",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch",
+			description: "Cating a Pokemon by name",
+			callback:    commandCatch,
 		},
 	}
 

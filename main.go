@@ -2,6 +2,7 @@ package main
 
 import (
 	"github.com/belalelnady/pokedex/internal/pokecache"
+	"github.com/belalelnady/pokedex/internal/pokeapi"
 	"time"
 )
 
@@ -12,6 +13,7 @@ func main() {
 		Next:     "",
 		Previous: "",
 		cache:    pokecache.NewCache(20 * time.Second),
+		Pokedex: make(map[string]pokeapi.Pokemon),
 	}
 
 	replMain(conf)

@@ -3,10 +3,10 @@ package pokeapi
 import (
 	"io"
 	"net/http"
-	"encoding/json"
-	"github.com/belalelnady/pokedex/internal/pokecache"
+	"encoding/json"	
 	"errors"
 	"fmt"
+	"github.com/belalelnady/pokedex/internal/pokecache"
 )
 
 func GetLocationAreas(url string, c *pokecache.Cache) (LocationAreas, error){
@@ -44,6 +44,26 @@ func GetLocation(url string, locationName string, c *pokecache.Cache) (Location,
 		return Location{}, err
 	}
 	return location, nil
+}
+
+func GetPokemon(url string, pokemonName string, c *pokecache.Cache) (Pokemon, error){
+
+	if pokemonName == "" {
+		return Pokemon{}, errors.New("pokemon name is required")
+	}
+
+	url = fmt.Sprintf("https://pokeapi.co/api/v2/pokemon/%s/", pokemonName)
+
+	data , err := getData(url , c)
+	if err != nil {
+		return Pokemon{}, err
+	}
+	var pokemon Pokemon
+
+	if err := json.Unmarshal(data, &pokemon); err != nil {
+		return Pokemon{}, err
+	}
+	return pokemon, nil
 }
 
 func getData(url string, c *pokecache.Cache) ([]byte, error){
