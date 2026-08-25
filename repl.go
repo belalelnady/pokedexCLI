@@ -1,13 +1,12 @@
 package main
 
 import (
-"github.com/belalelnady/pokedex/internal/pokecache"
-"strings"
-"fmt"
-"bufio"
-"os"
+	"bufio"
+	"fmt"
+	"github.com/belalelnady/pokedex/internal/pokecache"
+	"os"
+	"strings"
 )
-
 
 type cliCommand struct {
 	name        string
@@ -15,24 +14,23 @@ type cliCommand struct {
 	callback    func(*config) error
 }
 
-type config struct{
-        commands map[string]cliCommand
-		Next string
-		Previous string
-		cache *pokecache.Cache 
+type config struct {
+	commands map[string]cliCommand
+	Next     string
+	Previous string
+	cache    *pokecache.Cache
 }
 
-
-func replMain(conf *config){
+func replMain(conf *config) {
 
 	scanner := bufio.NewScanner(os.Stdin)
-	
- 	for{
-        	fmt.Print("Pokedex > ")
-        	scanner.Scan()
-        	input := cleanInput(scanner.Text())
-        	
-		//app fails on empty string	
+
+	for {
+		fmt.Print("Pokedex > ")
+		scanner.Scan()
+		input := cleanInput(scanner.Text())
+
+		//app fails on empty string
 		if len(input) == 0 {
 			continue
 		}
@@ -40,51 +38,47 @@ func replMain(conf *config){
 
 		// check the command
 		command, ok := conf.commands[userCommand]
-		if !ok{
+		if !ok {
 			fmt.Println("Unknown command")
 			continue
 		}
 
-		 err := command.callback(conf)
-                 if err != nil {
+		err := command.callback(conf)
+		if err != nil {
 			fmt.Println("err")
-		}		
-  	}
+		}
+	}
 
 }
 
-
-// return map of the commands registry 
+// return map of the commands registry
 func getCommands() map[string]cliCommand {
-   return map[string]cliCommand{
-                "exit": {
-                        name:        "exit",
-                        description: "Exit the Pokedex",
-                        callback:    commandExit,
-                },
-                "help": {
-                        name:        "help",
-                        description: "Displays a help message",
-                        callback:    commandHelp,
-                },
-                "map": {
-					name:        "map",
-					description: "Displays the names of 20 location areas in the Pokemon world",
-					callback:    commandMap,
-				},
-				"mapb": {
-					name:        "mapb",
-					description: "Displays the names of previous 20 location areas in the Pokemon world",
-					callback:    commandMapb,
-				},
-       	    }
+	return map[string]cliCommand{
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+		"help": {
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
+		},
+		"map": {
+			name:        "map",
+			description: "Displays the names of 20 location areas in the Pokemon world",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Displays the names of previous 20 location areas in the Pokemon world",
+			callback:    commandMapb,
+		},
+	}
 
 }
 
-
-     
-
-func cleanInput(text string) [] string { 
+func cleanInput(text string) []string {
 	low := strings.ToLower(text)
 	words := strings.Fields(low)
 	return words

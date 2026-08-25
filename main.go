@@ -5,17 +5,14 @@ import (
 	"time"
 )
 
-func main(){
+func main() {
 
-   conf := &config{
-	   commands : getCommands(),
-	   Next : "" ,
-	   Previous : "", 
-	   cache : pokecache.NewCache(20 * time.Second),
+	conf := &config{
+		commands: getCommands(),
+		Next:     "",
+		Previous: "",
+		cache:    pokecache.NewCache(20 * time.Second),
 	}
 
-
-
-
-   replMain(conf)
+	replMain(conf)
 }
